@@ -1,0 +1,70 @@
+<section id="mod-productos" class="view-section active">
+    <div class="bg-gray-200 p-4 min-h-screen flex items-center justify-center">
+        <div class="max-w-4xl w-full bg-white shadow-2xl rounded-xl border border-gray-300 overflow-hidden">
+
+            <div class="bg-slate-800 text-white p-4 flex justify-between items-center">
+                <h1 class="text-xl font-bold tracking-tight">TABLA: PRODUCTO</h1>
+                <span class="text-xs bg-slate-700 px-3 py-1 rounded-full border border-slate-600">DB Model v1.0</span>
+            </div>
+
+            <form onsubmit="return false;" id="form-productos">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                    <div>
+                        <label class="font-mono text-xs font-bold text-blue-700 uppercase">id_producto (PK)</label>
+                        <input type="text" readonly placeholder="Auto-generado" id="id_producto" class="w-full mt-1 p-2 bg-gray-100 border rounded cursor-not-allowed">
+                    </div>
+                    <div>
+                        <label class="font-mono text-xs font-bold text-red-700 uppercase">id_categoria (FK)</label>
+                        <input type="number" required min="1" placeholder="ID Categoría" id="id_categoria" class="w-full mt-1 p-2 border border-red-200 rounded">
+                    </div>
+                    <div>
+                        <label class="font-mono text-xs font-bold text-green-700 uppercase">Estado</label>
+                        <select id="estado" class="w-full mt-1 p-2 border border-green-200 rounded bg-white">
+                            <option value="Activo">Activo</option>
+                            <option value="Inactivo">Inactivo</option>
+                            <option value="Agotado">Agotado</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 p-4">
+                    <div>
+                        <label class="font-mono text-xs font-bold text-gray-600 uppercase">Codigo Barra</label>
+                        <input type="text" required maxlength="50" id="codigo_barra" class="w-full mt-1 p-2 border rounded">
+                    </div>
+                    <div>
+                        <label class="font-mono text-xs font-bold text-gray-600 uppercase">SKU Interno</label>
+                        <input type="text" required maxlength="50" id="sku_interno" class="w-full mt-1 p-2 border rounded font-mono">
+                    </div>
+                    <div class="md:col-span-2">
+                        <label class="font-mono text-xs font-bold text-blue-800 uppercase">Nombre Producto</label>
+                        <input type="text" required maxlength="150" id="nombre" class="w-full mt-1 p-2 border rounded shadow-sm">
+                    </div>
+                </div>
+
+                <div class="bg-orange-50 p-4 rounded-lg border border-orange-200 grid grid-cols-2 md:grid-cols-4 gap-4 m-4">
+                    <div>
+                        <label class="font-mono text-xs font-bold text-orange-800 uppercase">Stock Actual</label>
+                        <input type="number" required min="0" step="0.01" id="stock_actual" class="w-full mt-1 p-2 border border-orange-200 rounded text-right">
+                    </div>
+                    <div>
+                        <label class="font-mono text-xs font-bold text-orange-800 uppercase">Stock Min</label>
+                        <input type="number" required min="0" step="0.01" id="stock_min" class="w-full mt-1 p-2 border border-orange-200 rounded text-right">
+                    </div>
+                    <div>
+                        <label class="font-mono text-xs font-bold text-orange-800 uppercase">Stock Max</label>
+                        <input type="number" required min="0" step="0.01" id="stock_max" class="w-full mt-1 p-2 border border-orange-200 rounded text-right">
+                    </div>
+                    <div>
+                        <label class="font-mono text-xs font-bold text-emerald-800 uppercase">Costo ($)</label>
+                        <input type="number" required min="0" step="0.01" id="costo_promedio" class="w-full mt-1 p-2 border border-emerald-200 rounded text-right">
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-3 p-4">
+                    <button type="button" onclick="handleSave(this)" id="btn-guardar-producto" class="px-8 py-2 bg-slate-800 text-white rounded-lg hover:bg-slate-900 font-bold uppercase disabled:opacity-50">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,59 @@
+<section id="mod-categorias" class="view-section">
+    <header class="mb-8">
+        <h1 class="text-3xl font-bold text-gray-800">📁 Gestión de Categorías</h1>
+        <p class="text-gray-600">Clasificación de productos (Familias)</p>
+    </header>
+
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <div class="bg-white p-6 rounded-lg shadow-md h-fit">
+            <h2 class="text-xl font-semibold mb-4 border-b pb-2 text-indigo-600">Nueva Categoría</h2>
+
+            <form onsubmit="return false;" id="form-categorias">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">ID Categoría</label>
+                    <input type="text" disabled id="id_categoria_form"
+                        class="w-full mt-1 p-2 border rounded bg-gray-50 cursor-not-allowed text-gray-400"
+                        placeholder="Auto-generado">
+                </div>
+
+                <div class="mt-4">
+                    <label class="block text-sm font-medium text-gray-700">Nombre</label>
+                    <input type="text" required maxlength="100" id="nombre_categoria"
+                        class="w-full mt-1 p-2 border border-gray-300 rounded focus:ring-2 focus:ring-indigo-400 outline-none"
+                        placeholder="Ej: Lácteos, Limpieza...">
+                    <p class="text-[10px] text-gray-400 mt-1 uppercase">Máx. 100 caracteres</p>
+                </div>
+
+                <div class="mt-4">
+                    <label class="block text-sm font-medium text-gray-700">Descripción</label>
+                    <textarea rows="4" id="descripcion_categoria"
+                        class="w-full mt-1 p-2 border border-gray-300 rounded focus:ring-2 focus:ring-indigo-400 outline-none"
+                        placeholder="Detalles opcionales..."></textarea>
+                </div>
+
+                <button type="button" onclick="handleSave(this)"
+                    class="w-full mt-6 bg-indigo-600 text-white py-2 rounded-md hover:bg-indigo-700 transition font-bold shadow-sm">
+                    <i class="fas fa-plus-circle mr-2"></i> Crear Categoría
+                </button>
+            </form>
+        </div>
+
+        <div class="lg:col-span-2 bg-white p-6 rounded-lg shadow-md overflow-x-auto">
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">Listado Existente</h2>
+
+            <table class="min-w-full table-auto border-collapse">
+                <thead class="bg-gray-50 border-b-2">
+                    <tr>
+                        <th class="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase">ID</th>
+                        <th class="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase">Nombre</th>
+                        <th class="px-4 py-3 text-left text-xs font-bold text-gray-600 uppercase">Descripción</th>
+                        <th class="px-4 py-3 text-center text-xs font-bold text-gray-600 uppercase">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-categorias" class="divide-y">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+</section>

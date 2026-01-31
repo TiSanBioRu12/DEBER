@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Inventario - Las Delicias</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* Estilos para el menú activo */
+        .sidebar-item.active { background-color: #374151; border-left: 4px solid #3b82f6; }
+        /* Ocultar elementos por defecto */
+        .hidden-force { display: none !important; }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans h-screen overflow-hidden">
+
+    <div id="login-screen" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900">
+        <div class="bg-white p-8 rounded-xl shadow-2xl w-96">
+            <div class="text-center mb-8">
+                <div class="bg-blue-600 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-white text-2xl">
+                    <i class="fas fa-boxes"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-gray-800">Control de Inventario</h2>
+                <p class="text-gray-500 text-sm">Ingrese sus credenciales</p>
+            </div>
+            <div class="space-y-4">
+                <input type="text" id="user" value="admin" placeholder="Usuario" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                <input type="password" id="pass" value="123" placeholder="Contraseña" class="w-full p-3 border rounded-lg focus:ring-2 focus:ring-blue-500 outline-none">
+                <button onclick="intentarLogin()" class="w-full bg-blue-600 text-white p-3 rounded-lg font-bold hover:bg-blue-700 transition">INGRESAR</button>
+                <p id="login-error" class="text-red-500 text-sm text-center hidden font-bold"><i class="fas fa-exclamation-circle"></i> Datos incorrectos</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="main-dashboard" class="flex h-screen hidden-force">
+
+        <aside class="w-64 bg-slate-800 text-white flex-shrink-0 flex flex-col shadow-xl transition-all duration-300">
+            <div class="p-6 text-xl font-bold border-b border-slate-700 flex items-center">
+                <i class="fas fa-warehouse mr-3 text-blue-400"></i> MENÚ
+            </div>
+
+            <nav class="flex-1 overflow-y-auto py-4 text-sm">
+
+                <div class="px-6 py-2 text-gray-400 uppercase text-xs font-bold tracking-wider mb-1">Catálogos</div>
+                <button onclick="cargarVista('productos.html', this)" class="sidebar-item w-full text-left p-3 px-6 hover:bg-slate-700 transition flex items-center">
+                    <i class="fas fa-tag w-6"></i> Productos
+                </button>
+                <button onclick="cargarVista('categorias.html', this)" class="sidebar-item w-full text-left p-3 px-6 hover:bg-slate-700 transition flex items-center">
+                    <i class="fas fa-th-large w-6"></i> Categorías
+                </button>
+                <button onclick="cargarVista('proveedores.html', this)" class="sidebar-item w-full text-left p-3 px-6 hover:bg-slate-700 transition flex items-center">
+                    <i class="fas fa-truck w-6"></i> Proveedores
+                </button>
+                <button onclick="cargarVista('bodegas.html', this)" class="sidebar-item w-full text-left p-3 px-6 hover:bg-slate-700 transition flex items-center">
+                    <i class="fas fa-door-open w-6"></i> Bodegas
+                </button>
+
+                <div class="px-6 py-2 mt-4 text-gray-400 uppercase text-xs font-bold tracking-wider mb-1">Movimientos</div>
+                <button onclick="cargarVista('ingresos.html', this)" class="sidebar-item w-full text-left p-3 px-6 hover:bg-slate-700 transition flex items-center">
+                    <i class="fas fa-file-import w-6"></i> Ingresos
+                </button>
+                <button onclick="cargarVista('salidas.html', this)" class="sidebar-item w-full text-left p-3 px-6 hover:bg-slate-700 transition flex items-center">
+                    <i class="fas fa-shipping-fast w-6"></i> Salidas
+                </button>
+
+                <div class="px-6 py-2 mt-4 text-gray-400 uppercase text-xs font-bold tracking-wider mb-1">Control</div>
+                <button onclick="cargarVista('ajustes.html', this)" class="sidebar-item w-full text-left p-3 px-6 hover:bg-slate-700 transition flex items-center">
+                    <i class="fas fa-sync w-6"></i> Ajustes
+                </button>
+
+            </nav>
+
+            <div class="p-4 border-t border-slate-700">
+                <button onclick="location.reload()" class="w-full py-2 text-red-400 hover:text-red-300 font-bold flex items-center justify-center">
+                    <i class="fas fa-sign-out-alt mr-2"></i> Salir
+                </button>
+            </div>
+        </aside>
+
+        <main id="contenido-dinamico" class="flex-1 bg-gray-100 overflow-y-auto p-8 relative">
+            <div class="flex flex-col items-center justify-center h-full text-gray-400">
+                <i class="fas fa-chart-pie text-6xl mb-4 text-gray-300"></i>
+                <h1 class="text-2xl font-bold text-gray-500">Bienvenido al Sistema</h1>
+                <p>Seleccione una opción del menú lateral</p>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // --- A. LÓGICA DE LOGIN ---
+        function intentarLogin() {
+            const u = document.getElementById('user').value;
+            const p = document.getElementById('pass').value;
+
+            if(u === 'admin' && p === '123') {
+                document.getElementById('login-screen').classList.add('hidden-force');
+                document.getElementById('main-dashboard').classList.remove('hidden-force');
+            } else {
+                const err = document.getElementById('login-error');
+                err.classList.remove('hidden');
+                setTimeout(() => err.classList.add('hidden'), 3000);
+            }
+        }
+
+        // --- B. CARGADOR DE VISTAS (Solución Pantalla Blanca) ---
+        async function cargarVista(archivo, boton) {
+            const contenedor = document.getElementById('contenido-dinamico');
+
+            // 1. Efecto visual en botón
+            document.querySelectorAll('.sidebar-item').forEach(b => b.classList.remove('active'));
+            if(boton) boton.classList.add('active');
+
+            // 2. Mostrar "Cargando..."
+            contenedor.innerHTML = `
+                <div class="flex h-full items-center justify-center text-blue-600">
+                    <i class="fas fa-circle-notch fa-spin text-4xl"></i>
+                </div>`;
+
+            try {
+                // 3. Petición al archivo en la carpeta 'vistas'
+                // NOTA: Es vital que la carpeta se llame 'vistas' tal cual tu imagen
+                const respuesta = await fetch(`vistas/${archivo}`);
+
+                if (!respuesta.ok) {
+                    throw new Error(`Error ${respuesta.status}: No se encontró el archivo vistas/${archivo}`);
+                }
+
+                // 4. Inyectar HTML
+                const html = await respuesta.text();
+                contenedor.innerHTML = html;
+
+                // 5. Inicializar validaciones extras si es necesario
+                console.log(`Vista ${archivo} cargada correctamente.`);
+
+            } catch (error) {
+                console.error(error);
+                contenedor.innerHTML = `
+                    <div class="flex flex-col h-full items-center justify-center text-red-500">
+                        <i class="fas fa-bug text-5xl mb-4"></i>
+                        <h2 class="text-xl font-bold">Error de Carga</h2>
+                        <p>${error.message}</p>
+                        <p class="text-sm text-gray-400 mt-2">Verifica que el archivo exista en la carpeta 'vistas'</p>
+                    </div>`;
+            }
+        }
+
+        // --- C. VALIDACIONES EXACTAS (HandleSave Universal) ---
+        function handleSave(btn) {
+            const form = btn.closest('form');
+            if(!form) return;
+
+            // Recolectar datos
+            const formData = new FormData(form);
+            const data = {};
+            form.querySelectorAll('input, select, textarea').forEach(i => {
+                if(i.id) data[i.id] = i.value.trim();
+            });
+
+            let errores = [];
+            const hoy = new Date();
+            const fechaMinima = new Date('2020-01-01');
+
+            // 1. VALIDACIÓN RUC (Si existe el campo)
+            if (document.getElementById('ruc_proveedor')) {
+                const ruc = data['ruc_proveedor'];
+                if (!/^\d{13}$/.test(ruc)) {
+                    errores.push("❌ EL RUC debe tener exactamente 13 números.");
+                }
+            }
+
+            // 2. VALIDACIÓN TELÉFONO (Si existe el campo)
+            if (document.getElementById('telefono_proveedor')) {
+                const tel = data['telefono_proveedor'];
+                if (!/^\d{10}$/.test(tel)) {
+                    errores.push("❌ El teléfono debe tener exactamente 10 números.");
+                }
+            }
+
+            // 3. VALIDACIÓN FECHAS (Cualquier input type="date" o "datetime-local")
+            form.querySelectorAll('input[type="date"], input[type="datetime-local"]').forEach(input => {
+                if(input.value) {
+                    const fecha = new Date(input.value);
+                    if(fecha < fechaMinima) {
+                        errores.push(`❌ La fecha en ${input.previousElementSibling?.innerText || 'el campo'} no puede ser anterior al 2020.`);
+                    }
+                    // Opcional: Validar futuro
+                    // if(fecha > hoy) errores.push(`❌ La fecha no puede ser futura.`);
+                }
+            });
+
+            // 4. VALIDACIÓN NEGATIVOS (Precios, cantidades, stock)
+            const camposNumericos = ['cantidad', 'precio', 'costo', 'stock', 'total'];
+            for (const key in data) {
+                if (camposNumericos.some(term => key.includes(term))) {
+                    if (data[key] !== "" && parseFloat(data[key]) < 0) {
+                        errores.push(`❌ El valor de ${key} no puede ser negativo.`);
+                    }
+                }
+            }
+
+            // 5. CAMPOS OBLIGATORIOS VACÍOS
+            form.querySelectorAll('[required]').forEach(input => {
+                if(!input.value.trim()) {
+                    errores.push(`❌ El campo ${input.previousElementSibling?.innerText || input.id} es obligatorio.`);
+                }
+            });
+
+            // --- RESULTADO FINAL ---
+            if (errores.length > 0) {
+                // Eliminar duplicados y mostrar
+                alert("⚠️ ATENCIÓN:\n\n" + [...new Set(errores)].join('\n'));
+            } else {
+                alert("✅ ¡DATOS CORRECTOS!\n\nRegistro validado exitosamente.");
+                console.log("Guardando:", data);
+                // Aquí iría tu código para guardar en LocalStorage o BD
+                form.reset();
+
+                // Regenerar ID ficticio para simular nuevo registro
+                const idInput = form.querySelector('input[readonly]');
+                if(idInput) idInput.value = "";
+            }
+        }
+    </script>
+</body>
+</html>

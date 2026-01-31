@@ -1,0 +1,92 @@
+<section id="mod-salidas-completo" class="view-section">
+    <header class="mb-6 border-b-2 border-red-500 pb-4">
+        <h1 class="text-3xl font-bold text-gray-800"><i class="fas fa-shipping-fast text-red-600 mr-2"></i> Gestión de Salidas</h1>
+        <p class="text-gray-600">Registro de Orden de Salida y Despacho de Productos</p>
+    </header>
+
+    <div class="bg-white p-6 rounded-lg shadow-md mb-8">
+        <h2 class="text-xl font-semibold mb-4 text-red-600">1. Datos de la Salida</h2>
+        <form onsubmit="return false;" id="form-salidas">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">ID Salida</label>
+                    <input type="text" readonly id="id_salida" class="w-full mt-1 p-2 border rounded bg-gray-50 text-gray-400" placeholder="Auto-generado">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Fecha Salida</label>
+                    <input type="datetime-local" required id="fecha_salida" class="w-full mt-1 p-2 border rounded">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Tipo Movimiento</label>
+                    <select id="tipo_salida" class="w-full mt-1 p-2 border rounded">
+                        <option value="Venta">Venta Cliente</option>
+                        <option value="Traspaso">Traspaso Bodega</option>
+                        <option value="Merma">Merma / Desecho</option>
+                    </select>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Cliente / Destino</label>
+                    <input type="text" required id="destino_salida" class="w-full mt-1 p-2 border rounded" placeholder="Nombre cliente o Ubicación">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Documento Referencia</label>
+                    <input type="text" id="doc_ref_salida" class="w-full mt-1 p-2 border rounded" placeholder="Factura Venta #...">
+                </div>
+            </div>
+            <div class="mt-4 text-right">
+                <button type="button" onclick="handleSave(this)" class="bg-red-600 text-white font-bold py-2 px-6 rounded hover:bg-red-700">
+                    Crear Salida
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-gray-600">
+        <h2 class="text-xl font-semibold mb-4 text-gray-700">2. Productos a Despachar</h2>
+        <form onsubmit="return false;" id="form-det-salida">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="hidden">
+                    <input type="number" id="id_salida_detalle"> </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Producto (ID)</label>
+                    <input type="number" required min="1" id="id_producto_det_salida" class="mt-1 w-full p-2 border rounded">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Bodega Origen</label>
+                    <input type="number" required min="1" id="id_bodega_det_salida" class="mt-1 w-full p-2 border rounded">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Cantidad</label>
+                    <input type="number" required min="0.01" step="0.01" id="cantidad_det_salida" class="mt-1 w-full p-2 border rounded">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Precio Venta</label>
+                    <input type="number" required min="0" step="0.01" id="pvp_det_salida" class="mt-1 w-full p-2 border rounded">
+                </div>
+                <div class="md:col-span-4 text-right mt-2">
+                    <button type="button" onclick="handleSave(this)" class="bg-gray-700 text-white font-bold py-2 px-4 rounded hover:bg-gray-800">
+                        <i class="fas fa-minus-circle mr-2"></i> Registrar Salida de Ítem
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <div class="mt-6 overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200 text-sm">
+                <thead class="bg-gray-100">
+                    <tr>
+                        <th class="px-4 py-2 text-left">ID Prod</th>
+                        <th class="px-4 py-2 text-left">Bodega</th>
+                        <th class="px-4 py-2 text-right">Cant.</th>
+                        <th class="px-4 py-2 text-right">P. Venta</th>
+                        <th class="px-4 py-2 text-center">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-det-salidas">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+</section>

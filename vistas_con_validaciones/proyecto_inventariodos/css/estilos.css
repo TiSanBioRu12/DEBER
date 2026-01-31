@@ -1,0 +1,26 @@
+.sidebar-item:hover,
+.sidebar-item.active {
+  background-color: #374151;
+  border-left: 4px solid #3b82f6;
+}
+.view-section {
+  display: none;
+}
+.view-section.active {
+  display: block;
+}
+/* Scrollbar personalizada para tablas */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}

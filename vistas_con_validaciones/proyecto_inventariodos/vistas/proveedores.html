@@ -1,0 +1,38 @@
+<section id="mod-proveedores" class="view-section">
+    <header class="mb-6">
+        <h1 class="text-3xl font-bold text-gray-800">🤝 Gestión de Proveedores</h1>
+    </header>
+
+    <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-emerald-500">
+        <form onsubmit="return false;" id="form-proveedores">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase">ID Proveedor</label>
+                    <input type="text" disabled id="id_proveedor" class="w-full mt-1 p-2 border rounded bg-gray-50 text-gray-400" placeholder="Auto-generado">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase">Razón Social</label>
+                    <input type="text" required id="nombre_proveedor" class="w-full mt-1 p-2 border border-gray-300 rounded">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase">RUC (Validación Estricta)</label>
+                    <input type="text" required maxlength="13" id="ruc_proveedor" class="w-full mt-1 p-2 border border-emerald-300 rounded focus:ring-2 focus:ring-emerald-500" placeholder="13 Dígitos numéricos">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold text-gray-500 uppercase">Teléfono</label>
+                    <input type="text" required maxlength="10" id="telefono_proveedor" class="w-full mt-1 p-2 border border-gray-300 rounded" placeholder="099xxxxxxx">
+                </div>
+                <div class="md:col-span-2">
+                    <label class="block text-xs font-bold text-gray-500 uppercase">Dirección</label>
+                    <input type="text" required id="direccion_proveedor" class="w-full mt-1 p-2 border border-gray-300 rounded">
+                </div>
+                <div class="md:col-span-2 text-right">
+                    <button type="button" onclick="handleSave(this)" class="bg-emerald-600 text-white py-2 px-6 rounded-md hover:bg-emerald-700 font-bold shadow-md">
+                        Registrar Proveedor
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    </section>

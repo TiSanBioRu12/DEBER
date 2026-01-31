@@ -1,0 +1,104 @@
+<section id="mod-ingresos-completo" class="view-section">
+    <header class="mb-6 border-b-2 border-blue-500 pb-4">
+        <h1 class="text-3xl font-bold text-gray-800"><i class="fas fa-file-import text-blue-600 mr-2"></i> Gestión de Ingresos</h1>
+        <p class="text-gray-600">Registro de Factura y sus Productos (Todo en uno)</p>
+    </header>
+
+    <div class="bg-white p-6 rounded-lg shadow-md border-t-4 border-blue-500 mb-8">
+        <h2 class="text-xl font-semibold mb-4 text-gray-700 underline decoration-blue-200">1. Datos del Comprobante</h2>
+        <form onsubmit="return false;" id="form-ingresos">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">ID Ingreso</label>
+                    <input type="text" readonly id="id_ingreso" class="mt-1 w-full border p-2 bg-gray-50 text-gray-400" placeholder="Auto-generado">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Proveedor (ID)</label>
+                    <input type="number" required min="1" id="id_proveedor_ingreso" class="mt-1 w-full border p-2 rounded">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Fecha Emisión</label>
+                    <input type="datetime-local" required id="fecha_ingreso" class="mt-1 w-full border p-2 rounded">
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Tipo Comprobante</label>
+                    <select id="tipo_comprobante" class="mt-1 w-full border p-2 rounded">
+                        <option value="Factura">Factura</option>
+                        <option value="Boleta">Boleta</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">N° Comprobante</label>
+                    <input type="text" required id="numero_comprobante" class="mt-1 w-full border p-2 rounded" placeholder="001-001-123456">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Total ($)</label>
+                    <input type="number" required min="0" step="0.01" id="total_costo" class="mt-1 w-full border p-2 bg-yellow-50 font-bold">
+                </div>
+            </div>
+            <div class="mt-4 text-right">
+                <button onclick="handleSave(this)" type="button" class="bg-blue-600 text-white font-bold py-2 px-6 rounded hover:bg-blue-700">
+                    Guardar Cabecera
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <div class="bg-white p-6 rounded-lg shadow-lg border-t-4 border-green-500">
+        <h2 class="text-xl font-semibold mb-6 text-gray-700">2. Agregar Productos al Ingreso</h2>
+        <form onsubmit="return false;" id="form-det-ingreso">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="hidden">
+                    <input type="number" id="id_ingreso_detalle"> </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">ID Producto</label>
+                    <input type="number" required min="1" id="id_producto_detalle" class="mt-1 w-full border p-2 rounded">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">ID Bodega</label>
+                    <input type="number" required min="1" id="id_bodega_detalle" class="mt-1 w-full border p-2 rounded">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Cantidad</label>
+                    <input type="number" required min="0.01" step="0.01" id="cantidad_detalle" class="mt-1 w-full border p-2 rounded">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Costo Unit ($)</label>
+                    <input type="number" required min="0.01" step="0.01" id="costo_unitario_detalle" class="mt-1 w-full border p-2 rounded">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Lote</label>
+                    <input type="text" id="numero_lote_detalle" class="mt-1 w-full border p-2 rounded">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Vencimiento</label>
+                    <input type="date" id="fecha_vencimiento_detalle" class="mt-1 w-full border p-2 rounded">
+                </div>
+                <div class="md:col-span-2 flex items-end">
+                    <button type="button" onclick="handleSave(this)" class="w-full bg-green-600 text-white font-bold py-2 px-4 rounded hover:bg-green-700">
+                        <i class="fas fa-plus mr-2"></i> Agregar Ítem
+                    </button>
+                </div>
+            </div>
+        </form>
+
+        <div class="mt-6 overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200 text-sm">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-4 py-2 text-left">Producto</th>
+                        <th class="px-4 py-2 text-left">Bodega</th>
+                        <th class="px-4 py-2 text-right">Cant.</th>
+                        <th class="px-4 py-2 text-right">Costo</th>
+                        <th class="px-4 py-2 text-right">Subtotal</th>
+                        <th class="px-4 py-2 text-center">Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="tabla-det-ingresos">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+</section>
